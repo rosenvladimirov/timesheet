@@ -94,6 +94,8 @@ class HrTimesheetSheet(models.Model):
         date_range = (date_end - date_start).days
         result = [0] * (date_range + 1)
         for attendance in self.attendances_ids:
+            if not attendance.check_in or not attendance.check_out:
+                continue
             checkin_date = fields.Date.from_string(attendance.check_in)
             checkout_date = fields.Date.from_string(attendance.check_out)
             if checkin_date == checkout_date:
